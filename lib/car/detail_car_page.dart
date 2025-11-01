@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:indatu_rental/Service/booking_service.dart';
 import 'package:indatu_rental/Service/car_service.dart';
 import 'package:indatu_rental/helper/string_helper.dart';
-import 'package:indatu_rental/helper/phone_number_formatter.dart';
 import 'package:indatu_rental/components/image_carousel.dart';
 import 'package:indatu_rental/l10n/app_localizations.dart';
 
@@ -17,7 +16,6 @@ class DetailCarPage extends StatefulWidget {
 
 class _DetailCarPageState extends State<DetailCarPage> {
   DateTime? _selectedDate;
-  final _phoneNumberController = TextEditingController();
   final _bookingService = BookingService();
   bool _includeDriver = false;
 
@@ -45,30 +43,6 @@ class _DetailCarPageState extends State<DetailCarPage> {
       return;
     }
 
-    if (_phoneNumberController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.pleaseEnterPhoneNumber),
-        ),
-      );
-      return;
-    }
-
-    // Validate phone number format (must start with 08 and be at least 11 digits)
-    String phoneDigits = _phoneNumberController.text.replaceAll(' ', '');
-    if (!phoneDigits.startsWith('08') ||
-        phoneDigits.length < 11 ||
-        phoneDigits.length > 15) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Please enter a valid phone number (minimum 11 digits, starts with 08)',
-          ),
-        ),
-      );
-      return;
-    }
-
     final String selectedDateString = _selectedDate!
         .toIso8601String()
         .split('T')
@@ -86,7 +60,6 @@ class _DetailCarPageState extends State<DetailCarPage> {
     } else {
       _bookingService.createBooking(
         widget.carModel.id,
-        _phoneNumberController.text,
         selectedDateString,
         _includeDriver,
       );
@@ -356,43 +329,6 @@ class _DetailCarPageState extends State<DetailCarPage> {
                               ),
                             ],
                           ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  // Phone Number Input
-                  Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey[300]!),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: TextField(
-                      controller: _phoneNumberController,
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [PhoneNumberFormatter()],
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        prefixIcon: Container(
-                          margin: const EdgeInsets.all(12),
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.green[50],
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Icon(
-                            Icons.phone,
-                            color: Colors.green[600],
-                            size: 20,
-                          ),
-                        ),
-                        hintText: '08xx xxxx xxxx',
-                        hintStyle: TextStyle(color: Colors.grey[600]),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 16,
                         ),
                       ),
                     ),

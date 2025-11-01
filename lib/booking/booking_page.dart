@@ -318,13 +318,6 @@ class BookingCard extends StatelessWidget {
                           _buildStatusBadge(booking.status),
                         ],
                       ),
-                      const SizedBox(height: 12),
-                      // Phone number
-                      _buildDetailRow(
-                        Icons.phone_outlined,
-                        booking.phoneNumber,
-                        Colors.blue,
-                      ),
                       const SizedBox(height: 8),
                       // Booking date
                       _buildDetailRow(

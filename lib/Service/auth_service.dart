@@ -1,9 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:indatu_rental/Service/user_service.dart';
 
 class AuthService {
   final SupabaseClient _supabase = Supabase.instance.client;
-  final UserService _userService = UserService();
 
   bool isLoggedIn() {
     return _supabase.auth.currentSession != null;

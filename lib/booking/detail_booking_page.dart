@@ -236,15 +236,6 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
                   const SizedBox(height: 16),
 
                   _buildInfoRow(
-                    icon: Icons.phone,
-                    title: AppLocalizations.of(context)!.phoneNumber,
-                    value: widget.booking.phoneNumber,
-                    color: Colors.green,
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  _buildInfoRow(
                     icon: Icons.calendar_today,
                     title: AppLocalizations.of(context)!.bookingDate,
                     value: widget.booking.bookedDate,

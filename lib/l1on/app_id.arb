@@ -1,0 +1,583 @@
+{
+  "@@locale": "id",
+  "greeting": "Selamat Datang",
+  "@greeting": {
+    "description": "Welcome greeting text"
+  },
+  "bookNow": "Pesan Sekarang",
+  "@bookNow": {
+    "description": "Book now button text"
+  },
+  "cancel": "Batal",
+  "@cancel": {
+    "description": "Cancel button text"
+  },
+  "login": "Masuk",
+  "@login": {
+    "description": "Login button text"
+  },
+  "register": "Daftar",
+  "@register": {
+    "description": "Register button text"
+  },
+  "setting": "Pengaturan",
+  "@setting": {
+    "description": "Setting menu text"
+  },
+  "date": "Tanggal",
+  "@date": {
+    "description": "Date label"
+  },
+  "changeLanguage": "Ganti Bahasa",
+  "@changeLanguage": {
+    "description": "Change language option"
+  },
+  "welcomeBack": "Selamat Datang Kembali!",
+  "@welcomeBack": {
+    "description": "Welcome back text for login"
+  },
+  "createAccount": "Buat Akun",
+  "@createAccount": {
+    "description": "Create account text for registration"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "password": "Kata Sandi",
+  "@password": {
+    "description": "Password field label"
+  },
+  "emailRequired": "Email diperlukan",
+  "@emailRequired": {
+    "description": "Email validation error message"
+  },
+  "passwordMinLength": "Kata sandi minimal 6 karakter",
+  "@passwordMinLength": {
+    "description": "Password validation error message"
+  },
+  "invalidEmailPassword": "Email atau kata sandi tidak valid!",
+  "@invalidEmailPassword": {
+    "description": "Login error message"
+  },
+  "accountCreated": "Akun berhasil dibuat! Periksa email Anda untuk verifikasi.",
+  "@accountCreated": {
+    "description": "Account creation success message"
+  },
+  "userCreationFailed": "Pembuatan akun gagal.",
+  "@userCreationFailed": {
+    "description": "Account creation failure message"
+  },
+  "unexpectedError": "Terjadi kesalahan tak terduga: {error}",
+  "@unexpectedError": {
+    "description": "Generic error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAccount": "Belum punya akun? Daftar",
+  "@dontHaveAccount": {
+    "description": "Text to prompt registration"
+  },
+  "alreadyHaveAccount": "Sudah punya akun? Masuk",
+  "@alreadyHaveAccount": {
+    "description": "Text to prompt login"
+  },
+  "indonesia": "Indonesia",
+  "@indonesia": {
+    "description": "Indonesian language option"
+  },
+  "english": "English",
+  "@english": {
+    "description": "English language option"
+  },
+  "signInToContinue": "Masuk untuk melanjutkan ke Indatu Rental",
+  "@signInToContinue": {
+    "description": "Login subtitle text"
+  },
+  "createAccountToGetStarted": "Buat akun Anda untuk memulai",
+  "@createAccountToGetStarted": {
+    "description": "Registration subtitle text"
+  },
+  "personal": "Personal",
+  "@personal": {
+    "description": "Personal account type"
+  },
+  "business": "Bisnis",
+  "@business": {
+    "description": "Business account type"
+  },
+  "personalAccount": "Akun Personal",
+  "@personalAccount": {
+    "description": "Personal account type label"
+  },
+  "businessAccount": "Akun Bisnis",
+  "@businessAccount": {
+    "description": "Business account type label"
+  },
+  "userAccount": "Akun Pengguna",
+  "@userAccount": {
+    "description": "Generic user account label"
+  },
+  "appTitle": "Indatu Rental",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "profile": "Profil",
+  "@profile": {
+    "description": "Profile page title"
+  },
+  "rental": "Rental",
+  "@rental": {
+    "description": "Rental tab label"
+  },
+  "order": "Pesanan",
+  "@order": {
+    "description": "Order tab label"
+  },
+  "carList": "Daftar Mobil",
+  "@carList": {
+    "description": "Car list page title"
+  },
+  "bookingList": "Daftar Booking",
+  "@bookingList": {
+    "description": "Booking list page title"
+  },
+  "filterCars": "Filter Mobil",
+  "@filterCars": {
+    "description": "Filter cars button text"
+  },
+  "all": "Semua",
+  "@all": {
+    "description": "All filter option"
+  },
+  "fuelConsumption": "Konsumsi BBM",
+  "@fuelConsumption": {
+    "description": "Fuel consumption label"
+  },
+  "capacity": "Kapasitas",
+  "@capacity": {
+    "description": "Capacity label"
+  },
+  "passengerCount": "Jumlah Penumpang",
+  "@passengerCount": {
+    "description": "Passenger count label"
+  },
+  "rentalPrice": "Harga Sewa",
+  "@rentalPrice": {
+    "description": "Rental price label"
+  },
+  "resetAllFilters": "Reset Semua Filter",
+  "@resetAllFilters": {
+    "description": "Reset filters button text"
+  },
+  "noCarData": "Tidak ada data mobil",
+  "@noCarData": {
+    "description": "No car data message"
+  },
+  "availableForRent": "Tersedia untuk disewa",
+  "@availableForRent": {
+    "description": "Available for rent status"
+  },
+  "booked": "Dipesan",
+  "@booked": {
+    "description": "Booked status"
+  },
+  "completed": "Selesai",
+  "@completed": {
+    "description": "Completed status"
+  },
+  "cancelled": "Dibatalkan",
+  "@cancelled": {
+    "description": "Cancelled status"
+  },
+  "finished": "Selesai",
+  "@finished": {
+    "description": "Finished status"
+  },
+  "pending": "Menunggu",
+  "@pending": {
+    "description": "Pending status"
+  },
+  "noBookingData": "Tidak ada data booking",
+  "@noBookingData": {
+    "description": "No booking data message"
+  },
+  "noBookingsForFilter": "Tidak ada booking untuk filter ini",
+  "@noBookingsForFilter": {
+    "description": "No bookings for filter message"
+  },
+  "withDriver": "Dengan Sopir",
+  "@withDriver": {
+    "description": "With driver option"
+  },
+  "selfDriving": "Sopir Sendiri",
+  "@selfDriving": {
+    "description": "Self driving option"
+  },
+  "bookingDetails": "Detail Booking",
+  "@bookingDetails": {
+    "description": "Booking details page title"
+  },
+  "bookingInformation": "Informasi Booking",
+  "@bookingInformation": {
+    "description": "Booking information section title"
+  },
+  "phoneNumber": "Nomor Telepon",
+  "@phoneNumber": {
+    "description": "Phone number label"
+  },
+  "bookingDate": "Tanggal Booking",
+  "@bookingDate": {
+    "description": "Booking date label"
+  },
+  "status": "Status",
+  "@status": {
+    "description": "Status label"
+  },
+  "cancelBooking": "Batalkan Booking",
+  "@cancelBooking": {
+    "description": "Cancel booking button text"
+  },
+  "finish": "Selesai",
+  "@finish": {
+    "description": "Finish button text"
+  },
+  "confirmCancelBooking": "Konfirmasi Batalkan Booking",
+  "@confirmCancelBooking": {
+    "description": "Cancel booking confirmation title"
+  },
+  "areYouSureCancelBooking": "Apakah Anda yakin ingin membatalkan booking ini?",
+  "@areYouSureCancelBooking": {
+    "description": "Cancel booking confirmation message"
+  },
+  "no": "Tidak",
+  "@no": {
+    "description": "No button text"
+  },
+  "yes": "Ya",
+  "@yes": {
+    "description": "Yes button text"
+  },
+  "bookingFinishedSuccessfully": "Booking berhasil diselesaikan",
+  "@bookingFinishedSuccessfully": {
+    "description": "Booking finish success message"
+  },
+  "bookingCancelledSuccessfully": "Booking berhasil dibatalkan",
+  "@bookingCancelledSuccessfully": {
+    "description": "Booking cancel success message"
+  },
+  "failedToFinishBooking": "Gagal menyelesaikan booking: {error}",
+  "@failedToFinishBooking": {
+    "description": "Booking finish error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToCancelBooking": "Gagal membatalkan booking: {error}",
+  "@failedToCancelBooking": {
+    "description": "Booking cancel error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToFetchBookings": "Gagal mengambil data booking: {error}",
+  "@failedToFetchBookings": {
+    "description": "Fetch bookings error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadCars": "Gagal memuat data mobil: {error}",
+  "@failedToLoadCars": {
+    "description": "Load cars error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pleaseSelectDate": "Pilih tanggal untuk booking mobil",
+  "@pleaseSelectDate": {
+    "description": "Select date validation message"
+  },
+  "pleaseEnterPhoneNumber": "Masukkan nomor telepon",
+  "@pleaseEnterPhoneNumber": {
+    "description": "Enter phone number validation message"
+  },
+  "pleaseEnterValidPhoneNumber": "Masukkan nomor telepon yang valid (minimal 11 digit, dimulai dengan 08)",
+  "@pleaseEnterValidPhoneNumber": {
+    "description": "Valid phone number validation message"
+  },
+  "carAlreadyBookedOn": "Mobil sudah dipesan pada tanggal {date}",
+  "@carAlreadyBookedOn": {
+    "description": "Car already booked error message",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "carBookedSuccessfully": "Mobil berhasil dipesan!",
+  "@carBookedSuccessfully": {
+    "description": "Car booking success message"
+  },
+  "selectBookingDate": "Pilih Tanggal Booking",
+  "@selectBookingDate": {
+    "description": "Select booking date label"
+  },
+  "includeDriver": "Termasuk Sopir",
+  "@includeDriver": {
+    "description": "Include driver option"
+  },
+  "professionalDriverIncluded": "Sopir profesional disertakan",
+  "@professionalDriverIncluded": {
+    "description": "Professional driver included description"
+  },
+  "selfDrivingRental": "Rental dengan sopir sendiri",
+  "@selfDrivingRental": {
+    "description": "Self-driving rental description"
+  },
+  "bookCar": "Pesan Mobil",
+  "@bookCar": {
+    "description": "Book car button text"
+  },
+  "about": "Tentang",
+  "@about": {
+    "description": "About menu item"
+  },
+  "appVersionAndInformation": "Versi aplikasi dan informasi",
+  "@appVersionAndInformation": {
+    "description": "About menu description"
+  },
+  "logout": "Keluar",
+  "@logout": {
+    "description": "Logout menu item"
+  },
+  "signOutFromAccount": "Keluar dari akun Anda",
+  "@signOutFromAccount": {
+    "description": "Logout menu description"
+  },
+  "adminLogin": "Login Admin",
+  "@adminLogin": {
+    "description": "Admin login title"
+  },
+  "signInToAccessAdminFeatures": "Masuk untuk mengakses fitur admin",
+  "@signInToAccessAdminFeatures": {
+    "description": "Admin login description"
+  },
+  "language": "Bahasa",
+  "@language": {
+    "description": "Language menu item"
+  },
+  "choosePreferredLanguage": "Pilih bahasa yang diinginkan",
+  "@choosePreferredLanguage": {
+    "description": "Language menu description"
+  },
+  "selectLanguage": "Pilih Bahasa",
+  "@selectLanguage": {
+    "description": "Select language dialog title"
+  },
+  "languageChangedTo": "Bahasa berubah ke {language}",
+  "@languageChangedTo": {
+    "description": "Language change success message",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutIndatuRental": "Tentang Indatu Rental",
+  "@aboutIndatuRental": {
+    "description": "About dialog title"
+  },
+  "indatuRentalApp": "Aplikasi Indatu Rental",
+  "@indatuRentalApp": {
+    "description": "App name in about dialog"
+  },
+  "version": "Versi: 1.0.0",
+  "@version": {
+    "description": "App version text"
+  },
+  "appDescription": "Aplikasi rental mobil modern yang dibuat dengan Flutter.",
+  "@appDescription": {
+    "description": "App description text"
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "OK button text"
+  },
+  "areYouSureLogout": "Apakah Anda yakin ingin keluar?",
+  "@areYouSureLogout": {
+    "description": "Logout confirmation message"
+  },
+  "successfullyLoggedIn": "Berhasil masuk!",
+  "@successfullyLoggedIn": {
+    "description": "Login success message"
+  },
+  "loginError": "Error login: {error}",
+  "@loginError": {
+    "description": "Login error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "successfullyLoggedOut": "Berhasil keluar!",
+  "@successfullyLoggedOut": {
+    "description": "Logout success message"
+  },
+  "noEmail": "Tidak Ada Email",
+  "@noEmail": {
+    "description": "No email placeholder text"
+  },
+  "loginAsAdmin": "Masuk sebagai Admin",
+  "@loginAsAdmin": {
+    "description": "Login as admin button text"
+  },
+  "editCar": "Edit Mobil",
+  "@editCar": {
+    "description": "Edit car page title"
+  },
+  "carName": "Nama Mobil",
+  "@carName": {
+    "description": "Car name field label"
+  },
+  "maxPassengers": "Maksimal Penumpang",
+  "@maxPassengers": {
+    "description": "Max passengers field label"
+  },
+  "bbmConsumption": "Konsumsi BBM",
+  "@bbmConsumption": {
+    "description": "BBM consumption field label"
+  },
+  "priceRange": "Rentang Harga",
+  "@priceRange": {
+    "description": "Price range field label"
+  },
+  "pickImage": "Pilih Gambar",
+  "@pickImage": {
+    "description": "Pick image button text"
+  },
+  "update": "Perbarui",
+  "@update": {
+    "description": "Update button text"
+  },
+  "confirmDelete": "Konfirmasi Hapus",
+  "@confirmDelete": {
+    "description": "Delete confirmation title"
+  },
+  "delete": "Hapus",
+  "@delete": {
+    "description": "Delete button text"
+  },
+  "carDeletedSuccessfully": "Mobil berhasil dihapus!",
+  "@carDeletedSuccessfully": {
+    "description": "Car delete success message"
+  },
+  "errorDeletingCar": "Error menghapus mobil: {error}",
+  "@errorDeletingCar": {
+    "description": "Car delete error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "carUpdatedSuccessfully": "Mobil berhasil diperbarui!",
+  "@carUpdatedSuccessfully": {
+    "description": "Car update success message"
+  },
+  "uploadError": "Error Upload: {error}",
+  "@uploadError": {
+    "description": "Upload error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "error": "Error: {error}",
+  "@error": {
+    "description": "Generic error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "carRanking": "Ranking Mobil",
+  "@carRanking": {
+    "description": "Car ranking page title"
+  },
+  "fuelConsumptionUnder10": "< 10km/L",
+  "@fuelConsumptionUnder10": {
+    "description": "Fuel consumption under 10 km/L"
+  },
+  "fuelConsumption10to20": "10 - 20km/L",
+  "@fuelConsumption10to20": {
+    "description": "Fuel consumption 10 to 20 km/L"
+  },
+  "fuelConsumptionOver20": "> 20km/L",
+  "@fuelConsumptionOver20": {
+    "description": "Fuel consumption over 20 km/L"
+  },
+  "priceRange200": "Rp 200.000/hari",
+  "@priceRange200": {
+    "description": "Price range 200k per day"
+  },
+  "priceRange350": "Rp 350.000/hari",
+  "@priceRange350": {
+    "description": "Price range 350k per day"
+  },
+  "priceRange500": "Rp 500.000/hari",
+  "@priceRange500": {
+    "description": "Price range 500k per day"
+  },
+  "priceRange750": "Rp 750.000/hari",
+  "@priceRange750": {
+    "description": "Price range 750k per day"
+  },
+  "fourPeople": "4 orang",
+  "@fourPeople": {
+    "description": "Four people capacity"
+  },
+  "sixPeople": "6 orang",
+  "@sixPeople": {
+    "description": "Six people capacity"
+  },
+  "eightPeople": "8 orang",
+  "@eightPeople": {
+    "description": "Eight people capacity"
+  },
+  "twelvePeople": "12 orang",
+  "@twelvePeople": {
+    "description": "Twelve people capacity"
+  },
+  "perDay": "/hari",
+  "@perDay": {
+    "description": "Per day suffix"
+  },
+  "people": "orang",
+  "@people": {
+    "description": "People suffix"
+  },
+  "failedToLoadCards": "Gagal memuat kartu: {error}",
+  "@failedToLoadCards": {
+    "description": "Failed to load cards error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
+}

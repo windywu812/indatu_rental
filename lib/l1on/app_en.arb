@@ -98,6 +98,26 @@
     "description": "Login subtitle text"
   },
   "createAccountToGetStarted": "Create your account to get started",
+  "fullName": "Full Name",
+  "@fullName": {
+    "description": "Full name field label"
+  },
+  "phoneNumber": "Phone Number",
+  "@phoneNumber": {
+    "description": "Phone number field label"
+  },
+  "placeOfBirth": "Place of Birth",
+  "@placeOfBirth": {
+    "description": "Place of birth field label"
+  },
+  "dateOfBirth": "Date of Birth",
+  "@dateOfBirth": {
+    "description": "Date of birth field label"
+  },
+  "companyName": "Company Name",
+  "@companyName": {
+    "description": "Company name field label"
+  },
   "@createAccountToGetStarted": {
     "description": "Registration subtitle text"
   },

@@ -45,6 +45,36 @@ class AppLocalizationsId extends AppLocalizations {
   String get password => 'Kata Sandi';
 
   @override
+  String get personal => 'Pribadi';
+
+  @override
+  String get business => 'Bisnis';
+
+  @override
+  String get editProfileTitle => 'Edit Profil';
+
+  @override
+  String get editProfileSubtitle => 'Perbarui informasi profil Anda';
+
+  @override
+  String get fullName => 'Nama Lengkap';
+
+  @override
+  String get placeOfBirth => 'Tempat Lahir';
+
+  @override
+  String get dateOfBirth => 'Tanggal Lahir';
+
+  @override
+  String get phoneNumber => 'Nomor Telepon';
+
+  @override
+  String get updateProfile => 'Perbarui Profil';
+
+  @override
+  String get companyName => 'Nama Perusahaan';
+
+  @override
   String get emailRequired => 'Email diperlukan';
 
   @override
@@ -84,10 +114,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get createAccountToGetStarted => 'Buat akun Anda untuk memulai';
 
   @override
-  String get personal => 'Personal';
-
-  @override
-  String get business => 'Bisnis';
+  String fieldRequired(String field) {
+    return '$field wajib diisi';
+  }
 
   @override
   String get personalAccount => 'Akun Personal';
@@ -175,9 +204,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get bookingInformation => 'Informasi Booking';
-
-  @override
-  String get phoneNumber => 'Nomor Telepon';
 
   @override
   String get bookingDate => 'Tanggal Booking';

@@ -3,7 +3,7 @@ import 'package:indatu_rental/car/detail_car_page.dart';
 import 'package:indatu_rental/Service/auth_service.dart';
 import 'package:indatu_rental/Service/car_service.dart';
 import 'package:indatu_rental/helper/string_helper.dart';
-import 'package:indatu_rental/l1on/app_localizations.dart';
+import 'package:indatu_rental/l10n/app_localizations.dart';
 
 class ListCarPage extends StatefulWidget {
   const ListCarPage({super.key});
@@ -16,10 +16,7 @@ class OptionModel {
   final String label;
   final String? value;
 
-  OptionModel({
-    required this.label,
-    required this.value,
-  });
+  OptionModel({required this.label, required this.value});
 }
 
 class CarOptionFactory {
@@ -61,11 +58,11 @@ class _ListCarPageState extends State<ListCarPage> {
   RangeValues _selectedPriceRange = const RangeValues(0, 1000000);
 
   List<String> get bbmOptions => [
-        AppLocalizations.of(context)!.all,
-        AppLocalizations.of(context)!.fuelConsumptionUnder10,
-        AppLocalizations.of(context)!.fuelConsumption10to20,
-        AppLocalizations.of(context)!.fuelConsumptionOver20,
-      ];
+    AppLocalizations.of(context)!.all,
+    AppLocalizations.of(context)!.fuelConsumptionUnder10,
+    AppLocalizations.of(context)!.fuelConsumption10to20,
+    AppLocalizations.of(context)!.fuelConsumptionOver20,
+  ];
 
   @override
   void initState() {
@@ -123,8 +120,10 @@ class _ListCarPageState extends State<ListCarPage> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(
-                AppLocalizations.of(context)!.failedToLoadCars(e.toString()))),
+          content: Text(
+            AppLocalizations.of(context)!.failedToLoadCars(e.toString()),
+          ),
+        ),
       );
     }
   }
@@ -176,10 +175,7 @@ class _ListCarPageState extends State<ListCarPage> {
       appBar: AppBar(
         title: Text(
           AppLocalizations.of(context)!.carList,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 20,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
         ),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black87,
@@ -293,40 +289,47 @@ class _ListCarPageState extends State<ListCarPage> {
                                       children: [
                                         // Reset button (only show when filters are active)
                                         if (_selectedBBM !=
-                                                AppLocalizations.of(context)!
-                                                    .all ||
+                                                AppLocalizations.of(
+                                                  context,
+                                                )!.all ||
                                             _selectedPassengers != null ||
                                             _isPriceRangeFiltered())
                                           Container(
                                             width: double.infinity,
                                             margin: const EdgeInsets.only(
-                                                bottom: 16),
+                                              bottom: 16,
+                                            ),
                                             child: TextButton.icon(
                                               onPressed: () {
                                                 setState(() {
                                                   _selectedBBM =
                                                       AppLocalizations.of(
-                                                              context)!
-                                                          .all;
+                                                        context,
+                                                      )!.all;
                                                   _selectedPassengers = null;
                                                   _selectedPriceRange =
                                                       RangeValues(
-                                                          _minPrice, _maxPrice);
+                                                        _minPrice,
+                                                        _maxPrice,
+                                                      );
                                                   _applyFilters();
                                                 });
                                               },
                                               icon: const Icon(Icons.clear),
                                               label: Text(
-                                                  AppLocalizations.of(context)!
-                                                      .resetAllFilters),
+                                                AppLocalizations.of(
+                                                  context,
+                                                )!.resetAllFilters,
+                                              ),
                                               style: TextButton.styleFrom(
                                                 foregroundColor:
                                                     Colors.red.shade600,
-                                                backgroundColor:
-                                                    Colors.red.withOpacity(0.1),
+                                                backgroundColor: Colors.red
+                                                    .withOpacity(0.1),
                                                 padding:
                                                     const EdgeInsets.symmetric(
-                                                        vertical: 12),
+                                                      vertical: 12,
+                                                    ),
                                                 shape: RoundedRectangleBorder(
                                                   borderRadius:
                                                       BorderRadius.circular(8),
@@ -336,8 +339,9 @@ class _ListCarPageState extends State<ListCarPage> {
                                           ),
                                         // BBM Filter
                                         _buildModernFilter(
-                                          AppLocalizations.of(context)!
-                                              .fuelConsumption,
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.fuelConsumption,
                                           Icons.local_gas_station_outlined,
                                           Colors.orange,
                                           _selectedBBM ??
@@ -353,35 +357,43 @@ class _ListCarPageState extends State<ListCarPage> {
                                         const SizedBox(height: 16),
                                         // Passengers Filter
                                         _buildModernFilter(
-                                          AppLocalizations.of(context)!
-                                              .passengerCount,
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.passengerCount,
                                           Icons.person_outline,
                                           Colors.green,
                                           _selectedPassengers == null
-                                              ? AppLocalizations.of(context)!
-                                                  .all
+                                              ? AppLocalizations.of(
+                                                  context,
+                                                )!.all
                                               : "$_selectedPassengers ${AppLocalizations.of(context)!.people}",
                                           [
                                             AppLocalizations.of(context)!.all,
-                                            AppLocalizations.of(context)!
-                                                .fourPeople,
-                                            AppLocalizations.of(context)!
-                                                .sixPeople,
-                                            AppLocalizations.of(context)!
-                                                .eightPeople,
-                                            AppLocalizations.of(context)!
-                                                .twelvePeople
+                                            AppLocalizations.of(
+                                              context,
+                                            )!.fourPeople,
+                                            AppLocalizations.of(
+                                              context,
+                                            )!.sixPeople,
+                                            AppLocalizations.of(
+                                              context,
+                                            )!.eightPeople,
+                                            AppLocalizations.of(
+                                              context,
+                                            )!.twelvePeople,
                                           ],
                                           (value) {
                                             setState(() {
-                                              _selectedPassengers = value ==
+                                              _selectedPassengers =
+                                                  value ==
                                                       AppLocalizations.of(
-                                                              context)!
-                                                          .all
+                                                        context,
+                                                      )!.all
                                                   ? null
                                                   : value.replaceAll(
                                                       " ${AppLocalizations.of(context)!.people}",
-                                                      "");
+                                                      "",
+                                                    );
                                               _applyFilters();
                                             });
                                           },
@@ -488,11 +500,7 @@ class _ListCarPageState extends State<ListCarPage> {
                 color: color.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: Icon(
-                icon,
-                size: 16,
-                color: color,
-              ),
+              child: Icon(icon, size: 16, color: color),
             ),
             const SizedBox(width: 8),
             Text(
@@ -538,8 +546,10 @@ class _ListCarPageState extends State<ListCarPage> {
                 return DropdownMenuItem<String>(
                   value: option,
                   child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     child: Row(
                       children: [
                         if (option == currentValue)
@@ -555,8 +565,9 @@ class _ListCarPageState extends State<ListCarPage> {
                         Text(
                           option,
                           style: TextStyle(
-                            color:
-                                option == currentValue ? color : Colors.black87,
+                            color: option == currentValue
+                                ? color
+                                : Colors.black87,
                             fontWeight: option == currentValue
                                 ? FontWeight.w600
                                 : FontWeight.w400,
@@ -643,10 +654,12 @@ class _ListCarPageState extends State<ListCarPage> {
                   inactiveTrackColor: Colors.blue.shade100,
                   thumbColor: Colors.blue.shade600,
                   overlayColor: Colors.blue.shade100,
-                  thumbShape:
-                      const RoundSliderThumbShape(enabledThumbRadius: 12),
-                  overlayShape:
-                      const RoundSliderOverlayShape(overlayRadius: 20),
+                  thumbShape: const RoundSliderThumbShape(
+                    enabledThumbRadius: 12,
+                  ),
+                  overlayShape: const RoundSliderOverlayShape(
+                    overlayRadius: 20,
+                  ),
                 ),
                 child: RangeSlider(
                   values: _selectedPriceRange,
@@ -670,17 +683,11 @@ class _ListCarPageState extends State<ListCarPage> {
                 children: [
                   Text(
                     "Min: Rp ${_minPrice.round().toString().replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.')}",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                   Text(
                     "Max: Rp ${_maxPrice.round().toString().replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.')}",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -725,9 +732,7 @@ class CarCell extends StatelessWidget {
                 AspectRatio(
                   aspectRatio: 16 / 10,
                   child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
-                    ),
+                    decoration: BoxDecoration(color: Colors.grey.shade100),
                     child: Image.network(
                       card.imageURLs.first,
                       fit: BoxFit.contain,
@@ -799,8 +804,11 @@ class CarCell extends StatelessWidget {
                 const SizedBox(height: 16),
                 // Car Details
                 Padding(
-                  padding:
-                      const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+                  padding: const EdgeInsets.only(
+                    left: 16,
+                    right: 16,
+                    bottom: 16,
+                  ),
                   child: Row(
                     children: [
                       _buildDetailItem(
@@ -834,11 +842,7 @@ class CarCell extends StatelessWidget {
             color: color.withOpacity(0.1),
             borderRadius: BorderRadius.circular(6),
           ),
-          child: Icon(
-            icon,
-            size: 16,
-            color: color,
-          ),
+          child: Icon(icon, size: 16, color: color),
         ),
         const SizedBox(width: 8),
         Text(

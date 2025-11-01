@@ -98,6 +98,26 @@
     "description": "Login subtitle text"
   },
   "createAccountToGetStarted": "Buat akun Anda untuk memulai",
+  "fullName": "Nama Lengkap",
+  "@fullName": {
+    "description": "Full name field label"
+  },
+  "phoneNumber": "Nomor HP",
+  "@phoneNumber": {
+    "description": "Phone number field label"
+  },
+  "placeOfBirth": "Tempat Lahir",
+  "@placeOfBirth": {
+    "description": "Place of birth field label"
+  },
+  "dateOfBirth": "Tanggal Lahir",
+  "@dateOfBirth": {
+    "description": "Date of birth field label"
+  },
+  "companyName": "Nama Perusahaan",
+  "@companyName": {
+    "description": "Company name field label"
+  },
   "@createAccountToGetStarted": {
     "description": "Registration subtitle text"
   },

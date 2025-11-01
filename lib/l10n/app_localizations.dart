@@ -18,7 +18,7 @@ import 'app_localizations_id.dart';
 /// `supportedLocales` list. For example:
 ///
 /// ```dart
-/// import 'l1on/app_localizations.dart';
+/// import 'l10n/app_localizations.dart';
 ///
 /// return MaterialApp(
 ///   localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -63,7 +63,7 @@ import 'app_localizations_id.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('id')
+    Locale('id'),
   ];
 
   /// Welcome greeting text
@@ -170,6 +170,66 @@ abstract class AppLocalizations {
   /// **'Password'**
   String get password;
 
+  /// Personal account type
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get personal;
+
+  /// Business account type
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get business;
+
+  /// Edit profile page title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfileTitle;
+
+  /// Profile update information text
+  ///
+  /// In en, this message translates to:
+  /// **'Update your profile information'**
+  String get editProfileSubtitle;
+
+  /// Full name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// Place of birth field label
+  ///
+  /// In en, this message translates to:
+  /// **'Place of Birth'**
+  String get placeOfBirth;
+
+  /// Date of birth field label
+  ///
+  /// In en, this message translates to:
+  /// **'Date of Birth'**
+  String get dateOfBirth;
+
+  /// Phone number field label
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// Update profile button text
+  ///
+  /// In en, this message translates to:
+  /// **'Update Profile'**
+  String get updateProfile;
+
+  /// Company name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Company Name'**
+  String get companyName;
+
   /// Email validation error message
   ///
   /// In en, this message translates to:
@@ -242,17 +302,11 @@ abstract class AppLocalizations {
   /// **'Create your account to get started'**
   String get createAccountToGetStarted;
 
-  /// Personal account type
+  /// Generic required field validation message
   ///
   /// In en, this message translates to:
-  /// **'Personal'**
-  String get personal;
-
-  /// Business account type
-  ///
-  /// In en, this message translates to:
-  /// **'Business'**
-  String get business;
+  /// **'{field} is required'**
+  String fieldRequired(String field);
 
   /// Personal account type label
   ///
@@ -427,12 +481,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking Information'**
   String get bookingInformation;
-
-  /// Phone number label
-  ///
-  /// In en, this message translates to:
-  /// **'Phone Number'**
-  String get phoneNumber;
 
   /// Booking date label
   ///
@@ -906,8 +954,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

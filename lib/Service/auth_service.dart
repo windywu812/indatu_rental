@@ -46,6 +46,12 @@ class AuthService {
     return _supabase.auth.currentUser;
   }
 
+  // Get all user metadata
+  Map<String, dynamic>? getUserMetadata() {
+    final user = _supabase.auth.currentUser;
+    return user?.userMetadata;
+  }
+
   Future<void> loginOrCreateUser({
     required String email,
     required String password,
@@ -68,13 +74,7 @@ class AuthService {
     }
   }
 
-  Future<void> _createUser(
-    String email,
-    String password,
-  ) async {
-    await _supabase.auth.signUp(
-      email: email,
-      password: password,
-    );
+  Future<void> _createUser(String email, String password) async {
+    await _supabase.auth.signUp(email: email, password: password);
   }
 }

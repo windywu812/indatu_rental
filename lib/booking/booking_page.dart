@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:indatu_rental/booking/detail_booking_page.dart';
 import 'package:indatu_rental/Service/booking_service.dart';
-import 'package:indatu_rental/l1on/app_localizations.dart';
+import 'package:indatu_rental/l10n/app_localizations.dart';
 
 class BookingPage extends StatefulWidget {
   const BookingPage({super.key});
@@ -43,8 +43,10 @@ class _BookingPageState extends State<BookingPage> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(AppLocalizations.of(context)!
-                .failedToFetchBookings(e.toString()))),
+          content: Text(
+            AppLocalizations.of(context)!.failedToFetchBookings(e.toString()),
+          ),
+        ),
       );
     }
   }
@@ -54,8 +56,10 @@ class _BookingPageState extends State<BookingPage> {
       _filteredBookings = _bookings;
     } else {
       _filteredBookings = _bookings
-          .where((booking) =>
-              booking.status.toLowerCase() == _selectedFilter.toLowerCase())
+          .where(
+            (booking) =>
+                booking.status.toLowerCase() == _selectedFilter.toLowerCase(),
+          )
           .toList();
     }
   }
@@ -74,10 +78,7 @@ class _BookingPageState extends State<BookingPage> {
       appBar: AppBar(
         title: Text(
           AppLocalizations.of(context)!.bookingList,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 20,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
         ),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black87,
@@ -90,8 +91,10 @@ class _BookingPageState extends State<BookingPage> {
               children: [
                 // Filter Chips
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
                   color: Colors.white,
                   child: Row(
                     children: [
@@ -101,16 +104,24 @@ class _BookingPageState extends State<BookingPage> {
                           child: Row(
                             children: [
                               _buildFilterChip(
-                                  'all', AppLocalizations.of(context)!.all),
+                                'all',
+                                AppLocalizations.of(context)!.all,
+                              ),
                               const SizedBox(width: 8),
-                              _buildFilterChip('booked',
-                                  AppLocalizations.of(context)!.booked),
+                              _buildFilterChip(
+                                'booked',
+                                AppLocalizations.of(context)!.booked,
+                              ),
                               const SizedBox(width: 8),
-                              _buildFilterChip('completed',
-                                  AppLocalizations.of(context)!.completed),
+                              _buildFilterChip(
+                                'completed',
+                                AppLocalizations.of(context)!.completed,
+                              ),
                               const SizedBox(width: 8),
-                              _buildFilterChip('cancelled',
-                                  AppLocalizations.of(context)!.cancelled),
+                              _buildFilterChip(
+                                'cancelled',
+                                AppLocalizations.of(context)!.cancelled,
+                              ),
                             ],
                           ),
                         ),
@@ -143,51 +154,53 @@ class _BookingPageState extends State<BookingPage> {
                           ),
                         )
                       : _filteredBookings.isEmpty
-                          ? const Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.filter_list_off,
-                                    size: 64,
-                                    color: Colors.grey,
-                                  ),
-                                  SizedBox(height: 16),
-                                  Text(
-                                    "No bookings found for this filter",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.grey,
+                      ? const Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.filter_list_off,
+                                size: 64,
+                                color: Colors.grey,
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                "No bookings found for this filter",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          itemCount: _filteredBookings.length,
+                          itemBuilder: (context, index) {
+                            final booking = _filteredBookings[index];
+                            return BookingCard(
+                              booking: booking,
+                              onTap: () async {
+                                final result = await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => BookingDetailPage(
+                                      booking: booking,
+                                      onBookingCancelled: _fetchBookings,
                                     ),
                                   ),
-                                ],
-                              ),
-                            )
-                          : ListView.builder(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 8),
-                              itemCount: _filteredBookings.length,
-                              itemBuilder: (context, index) {
-                                final booking = _filteredBookings[index];
-                                return BookingCard(
-                                  booking: booking,
-                                  onTap: () async {
-                                    final result = await Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => BookingDetailPage(
-                                          booking: booking,
-                                          onBookingCancelled: _fetchBookings,
-                                        ),
-                                      ),
-                                    );
-                                    if (result == true) {
-                                      _fetchBookings();
-                                    }
-                                  },
                                 );
+                                if (result == true) {
+                                  _fetchBookings();
+                                }
                               },
-                            ),
+                            );
+                          },
+                        ),
                 ),
               ],
             ),
@@ -226,11 +239,7 @@ class BookingCard extends StatelessWidget {
   final BookingModel booking;
   final VoidCallback onTap;
 
-  const BookingCard({
-    super.key,
-    required this.booking,
-    required this.onTap,
-  });
+  const BookingCard({super.key, required this.booking, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -386,11 +395,7 @@ class BookingCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            icon,
-            size: 14,
-            color: textColor,
-          ),
+          Icon(icon, size: 14, color: textColor),
           const SizedBox(width: 4),
           Text(
             displayText,
@@ -414,11 +419,7 @@ class BookingCard extends StatelessWidget {
             color: color.withOpacity(0.1),
             borderRadius: BorderRadius.circular(6),
           ),
-          child: Icon(
-            icon,
-            size: 16,
-            color: color,
-          ),
+          child: Icon(icon, size: 16, color: color),
         ),
         const SizedBox(width: 10),
         Expanded(
@@ -450,7 +451,7 @@ class BookingCard extends StatelessWidget {
         'Sep',
         'Oct',
         'Nov',
-        'Dec'
+        'Dec',
       ];
       return '${parsedDate.day} ${months[parsedDate.month - 1]} ${parsedDate.year}';
     } catch (e) {

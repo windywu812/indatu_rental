@@ -45,6 +45,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password';
 
   @override
+  String get personal => 'Personal';
+
+  @override
+  String get business => 'Business';
+
+  @override
+  String get editProfileTitle => 'Edit Profile';
+
+  @override
+  String get editProfileSubtitle => 'Update your profile information';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get placeOfBirth => 'Place of Birth';
+
+  @override
+  String get dateOfBirth => 'Date of Birth';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get updateProfile => 'Update Profile';
+
+  @override
+  String get companyName => 'Company Name';
+
+  @override
   String get emailRequired => 'Email is required';
 
   @override
@@ -84,10 +114,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createAccountToGetStarted => 'Create your account to get started';
 
   @override
-  String get personal => 'Personal';
-
-  @override
-  String get business => 'Business';
+  String fieldRequired(String field) {
+    return '$field is required';
+  }
 
   @override
   String get personalAccount => 'Personal Account';
@@ -175,9 +204,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingInformation => 'Booking Information';
-
-  @override
-  String get phoneNumber => 'Phone Number';
 
   @override
   String get bookingDate => 'Booking Date';

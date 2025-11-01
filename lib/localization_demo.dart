@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:indatu_rental/l1on/app_localizations.dart';
+import 'package:indatu_rental/l10n/app_localizations.dart';
 
 class LocalizationDemo extends StatelessWidget {
   const LocalizationDemo({super.key});
@@ -10,9 +10,7 @@ class LocalizationDemo extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(localizations!.greeting),
-      ),
+      appBar: AppBar(title: Text(localizations!.greeting)),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -28,10 +26,7 @@ class LocalizationDemo extends StatelessWidget {
               child: Text(localizations.bookNow),
             ),
             const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: () {},
-              child: Text(localizations.login),
-            ),
+            ElevatedButton(onPressed: () {}, child: Text(localizations.login)),
             const SizedBox(height: 8),
             ElevatedButton(
               onPressed: () {},
@@ -39,7 +34,8 @@ class LocalizationDemo extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-                '${localizations.date}: ${DateTime.now().toString().split(' ')[0]}'),
+              '${localizations.date}: ${DateTime.now().toString().split(' ')[0]}',
+            ),
             const SizedBox(height: 16),
             Text(localizations.changeLanguage),
           ],

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:indatu_rental/login/loginpage.dart';
 import 'package:indatu_rental/main_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:indatu_rental/l1on/app_localizations.dart';
+import 'package:indatu_rental/l10n/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -71,10 +71,7 @@ class _MyAppState extends State<MyApp> {
               onLocaleChange: _switchLocale,
               onSignedOut: _onSignedOut,
             )
-          : LoginPage(
-              onSignedIn: _onSignedIn,
-              onSwitchLocale: _switchLocale,
-            ),
+          : LoginPage(onSignedIn: _onSignedIn, onSwitchLocale: _switchLocale),
     );
   }
 }

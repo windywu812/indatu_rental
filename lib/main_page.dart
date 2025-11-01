@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:indatu_rental/car/list_car_page.dart';
 import 'package:indatu_rental/booking/booking_page.dart';
 import 'package:indatu_rental/profile/profile_page.dart';
-import 'package:indatu_rental/l1on/app_localizations.dart';
+import 'package:indatu_rental/l10n/app_localizations.dart';
 
 class MainPage extends StatefulWidget {
   final Locale currentLocale;
@@ -24,14 +24,14 @@ class _MainPageState extends State<MainPage> {
   int _currentIndex = 0;
 
   List<Widget> get _pages => [
-        const ListCarPage(),
-        const BookingPage(),
-        ProfilePage(
-          currentLocale: widget.currentLocale,
-          onLocaleChange: widget.onLocaleChange,
-          onSignedOut: widget.onSignedOut,
-        ),
-      ];
+    const ListCarPage(),
+    const BookingPage(),
+    ProfilePage(
+      currentLocale: widget.currentLocale,
+      onLocaleChange: widget.onLocaleChange,
+      onSignedOut: widget.onSignedOut,
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {

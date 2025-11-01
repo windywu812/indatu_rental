@@ -3,7 +3,7 @@ import 'package:indatu_rental/Service/auth_service.dart';
 import 'package:indatu_rental/Service/booking_service.dart';
 import 'package:indatu_rental/helper/string_helper.dart';
 import 'package:indatu_rental/components/image_carousel.dart';
-import 'package:indatu_rental/l1on/app_localizations.dart';
+import 'package:indatu_rental/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class BookingDetailPage extends StatefulWidget {
@@ -34,9 +34,9 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
       Navigator.pop(context, true); // Return true to indicate success
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to finish booking: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Failed to finish booking: $e')));
     }
   }
 
@@ -75,9 +75,9 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
       Navigator.pop(context, true); // Return true to indicate success
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to cancel booking: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Failed to cancel booking: $e')));
     }
   }
 
@@ -274,8 +274,9 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
                           color: _getStatusColor(widget.booking.status),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: _getStatusColor(widget.booking.status)
-                                .withOpacity(0.3),
+                            color: _getStatusColor(
+                              widget.booking.status,
+                            ).withOpacity(0.3),
                             width: 1,
                           ),
                         ),
@@ -363,21 +364,14 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withOpacity(0.3),
-          width: 1,
-        ),
+        border: Border.all(color: color.withOpacity(0.3), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(
-                icon,
-                color: color,
-                size: 20,
-              ),
+              Icon(icon, color: color, size: 20),
               const SizedBox(width: 4),
               Text(
                 title,
@@ -417,11 +411,7 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
             color: color.withOpacity(0.1),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(
-            icon,
-            color: color,
-            size: 20,
-          ),
+          child: Icon(icon, color: color, size: 20),
         ),
         const SizedBox(width: 16),
         Expanded(

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:indatu_rental/Service/booking_service.dart';
 import 'package:indatu_rental/Service/car_service.dart';
 import 'package:indatu_rental/helper/string_helper.dart';
+import 'package:indatu_rental/helper/phone_number_formatter.dart';
 import 'package:indatu_rental/components/image_carousel.dart';
-import 'package:indatu_rental/l1on/app_localizations.dart';
+import 'package:indatu_rental/l10n/app_localizations.dart';
 
 class DetailCarPage extends StatefulWidget {
   final CarModel carModel;
@@ -13,44 +13,6 @@ class DetailCarPage extends StatefulWidget {
 
   @override
   State<DetailCarPage> createState() => _DetailCarPageState();
-}
-
-class PhoneNumberFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
-    // Remove all non-digit characters
-    String digitsOnly = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
-
-    // Allow up to 15 digits (international standard)
-    if (digitsOnly.length > 15) {
-      digitsOnly = digitsOnly.substring(0, 15);
-    }
-
-    // Format based on length
-    String formatted = '';
-    if (digitsOnly.isNotEmpty) {
-      if (digitsOnly.length <= 4) {
-        formatted = digitsOnly;
-      } else if (digitsOnly.length <= 8) {
-        formatted = '${digitsOnly.substring(0, 4)} ${digitsOnly.substring(4)}';
-      } else if (digitsOnly.length <= 12) {
-        formatted =
-            '${digitsOnly.substring(0, 4)} ${digitsOnly.substring(4, 8)} ${digitsOnly.substring(8)}';
-      } else {
-        // For numbers longer than 12 digits, format as: 08xx xxxx xxxx xxx
-        formatted =
-            '${digitsOnly.substring(0, 4)} ${digitsOnly.substring(4, 8)} ${digitsOnly.substring(8, 12)} ${digitsOnly.substring(12)}';
-      }
-    }
-
-    return TextEditingValue(
-      text: formatted,
-      selection: TextSelection.collapsed(offset: formatted.length),
-    );
-  }
 }
 
 class _DetailCarPageState extends State<DetailCarPage> {
@@ -86,8 +48,8 @@ class _DetailCarPageState extends State<DetailCarPage> {
     if (_phoneNumberController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content:
-                Text(AppLocalizations.of(context)!.pleaseEnterPhoneNumber)),
+          content: Text(AppLocalizations.of(context)!.pleaseEnterPhoneNumber),
+        ),
       );
       return;
     }
@@ -99,21 +61,27 @@ class _DetailCarPageState extends State<DetailCarPage> {
         phoneDigits.length > 15) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text(
-                'Please enter a valid phone number (minimum 11 digits, starts with 08)')),
+          content: Text(
+            'Please enter a valid phone number (minimum 11 digits, starts with 08)',
+          ),
+        ),
       );
       return;
     }
 
-    final String selectedDateString =
-        _selectedDate!.toIso8601String().split('T').first;
-    final isDateBooked =
-        widget.carModel.bookedDates.contains(selectedDateString);
+    final String selectedDateString = _selectedDate!
+        .toIso8601String()
+        .split('T')
+        .first;
+    final isDateBooked = widget.carModel.bookedDates.contains(
+      selectedDateString,
+    );
 
     if (isDateBooked) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text('The car is already booked on $selectedDateString')),
+          content: Text('The car is already booked on $selectedDateString'),
+        ),
       );
     } else {
       _bookingService.createBooking(
@@ -125,7 +93,8 @@ class _DetailCarPageState extends State<DetailCarPage> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(AppLocalizations.of(context)!.carBookedSuccessfully)),
+          content: Text(AppLocalizations.of(context)!.carBookedSuccessfully),
+        ),
       );
 
       Navigator.pop(context);
@@ -143,21 +112,14 @@ class _DetailCarPageState extends State<DetailCarPage> {
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withOpacity(0.3),
-          width: 1,
-        ),
+        border: Border.all(color: color.withOpacity(0.3), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(
-                icon,
-                color: color,
-                size: 20,
-              ),
+              Icon(icon, color: color, size: 20),
               const SizedBox(width: 4),
               Text(
                 title,
@@ -373,9 +335,9 @@ class _DetailCarPageState extends State<DetailCarPage> {
                                       _selectedDate == null
                                           ? 'Pilih tanggal booking'
                                           : _selectedDate!
-                                              .toIso8601String()
-                                              .split('T')
-                                              .first,
+                                                .toIso8601String()
+                                                .split('T')
+                                                .first,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w500,
@@ -464,13 +426,13 @@ class _DetailCarPageState extends State<DetailCarPage> {
                           ),
                         ),
                         const SizedBox(width: 16),
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Include Driver",
-                                style: TextStyle(
+                                AppLocalizations.of(context)!.includeDriver,
+                                style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.black87,
@@ -525,10 +487,7 @@ class _DetailCarPageState extends State<DetailCarPage> {
           ),
           child: Text(
             AppLocalizations.of(context)!.bookCar,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
         ),
       ),

@@ -41,7 +41,7 @@ class BookingService {
     final response = await _bookingTable
         .select('*, cars(*)')
         .eq('user_id', userId)
-        .order('booked_date', ascending: true);
+        .order('booked_date', ascending: false);
     return response.map((data) => BookingModel.fromMap(data)).toList();
   } // ✅ tambahkan ini untuk mengakhiri fungsi
 
@@ -74,6 +74,8 @@ class BookingService {
 
       await _carTable.update({'booked_dates': bookedDates}).eq('id', carID);
 
+      final now = DateTime.now().toUtc().toIso8601String();
+
       await _bookingTable.insert({
         'id': const Uuid().v4(),
         'car_id': carID,
@@ -81,6 +83,8 @@ class BookingService {
         'status': 'booked',
         'include_driver': includeDriver,
         'user_id': userId,
+        'created_at': now,
+        'updated_at': now,
       });
     } catch (e) {
       rethrow;
@@ -94,10 +98,17 @@ class BookingService {
     await _carTable
         .update({'booked_dates': bookedDates})
         .eq('id', booking.car.id);
-    await _bookingTable.update({'status': 'cancelled'}).eq('id', booking.id);
+
+    final now = DateTime.now().toUtc().toIso8601String();
+    await _bookingTable
+        .update({'status': 'cancelled', 'updated_at': now})
+        .eq('id', booking.id);
   }
 
   Future<void> finishBooking(BookingModel booking) async {
-    await _bookingTable.update({'status': 'completed'}).eq('id', booking.id);
+    final now = DateTime.now().toUtc().toIso8601String();
+    await _bookingTable
+        .update({'status': 'completed', 'updated_at': now})
+        .eq('id', booking.id);
   }
 }
